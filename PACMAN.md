@@ -50,6 +50,9 @@ commits yet, `git checkout -b <name>` still works — commit your files on it af
 - Write a file once, completely. Do not rewrite the same file five times.
 - Never write a recursive function. Use loops and explicit stacks/queues. (Recursion is
   where small models blow the stack.)
+- The page title (the `<h1>` in `public/index.html`, and the `<title>` tag) MUST include the
+  current git branch name in parentheses, e.g. `Pac-Man (branch-name)`. Read the branch name
+  with `git rev-parse --abbrev-ref HEAD` and hardcode it into the markup.
 
 ## 1. The maze — DO NOT GENERATE IT
 
