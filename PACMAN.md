@@ -34,7 +34,7 @@ commits yet, `git checkout -b <name>` still works — commit your files on it af
 
 - Stack: plain Node.js (no npm install, no package.json deps), plain HTML5 canvas + JS.
 - Exactly these files. Nothing else:
-  - `server.js` — static file server, port 8080
+  - `server.js` — static file server, port 8081
   - `public/index.html` — canvas + script tag
   - `public/game.js` — all game logic
   - `tests/test.js` — runnable with `node tests/test.js`
@@ -135,7 +135,7 @@ The browser block builds a state with `newGame()`, calls `tick` + `draw` from
 ## 5. server.js
 
 Node `http` + `fs` only. Serve `public/` statically: `/` → `index.html`, map `.html`,
-`.js` to their content types, 404 otherwise. `server.listen(8080)`. Block any path
+`.js` to their content types, 404 otherwise. `server.listen(8081)`. Block any path
 containing `..`. Do not add a framework, websockets, or an API.
 
 ## 6. tests/test.js
@@ -168,7 +168,7 @@ inside game logic — store deadlines as accumulated milliseconds on the state.
 
 ## 7. readme.md
 
-Five lines: `node server.js`, open `http://localhost:8080`, arrow keys, `S` for sound,
+Five lines: `node server.js`, open `http://localhost:8081`, arrow keys, `S` for sound,
 `node tests/test.js`.
 
 ## 8. Working with the omp harness
@@ -179,9 +179,9 @@ Five lines: `node server.js`, open `http://localhost:8080`, arrow keys, `S` for 
   `cat`, `find`, `sed`, or shell `grep` — those are blocked or wasteful.
 - **Bash** is for one thing only: `node tests/test.js`.
 - The web server is a long-running process: start it with **Hub** (`op: "start"`,
-  `name: "pacman"`, `application: "node"`, `args: ["server.js"]`, `ready: {"port": 8080}`).
+  `name: "pacman"`, `application: "node"`, `args: ["server.js"]`, `ready: {"port": 8081}`).
   Never launch it from Bash — it will hang the call. Stop it with `op: "stop"` when done.
-- Verify in the browser: `browser.open({name:"pac", url:"http://localhost:8080"})`, then
+- Verify in the browser: `browser.open({name:"pac", url:"http://localhost:8081"})`, then
   `tab.screenshot()`. A screenshot showing the maze is the proof of work.
 - Keep a **Todo** list matching section 9 and mark items done as you go. Every todo item
   must have non-empty text.
@@ -199,6 +199,6 @@ Five lines: `node server.js`, open `http://localhost:8080`, arrow keys, `S` for 
 ## 10. Definition of done
 
 - `node tests/test.js` exits 0 with every check `ok`.
-- The server answers on 8080 and the screenshot shows the maze, Pac-Man, and 4 ghosts.
+- The server answers on 8081 and the screenshot shows the maze, Pac-Man, and 4 ghosts.
 - Arrow keys move Pac-Man; walls block him; dots disappear and the score rises.
 - No file outside the five listed. No `TODO`, no stub, no unused function.
