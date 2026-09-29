@@ -5,10 +5,12 @@ features, files, or frameworks.
 
 ## Start of work — do this first
 
-Before writing any code, create and switch to a git branch named after **your own model
-name**. Every later commit happens on that branch; never work on `main`.
+Before writing any code, switch to `main` and make sure it is the current branch, then
+create and switch to a git branch named after **your own model name**. Every later commit
+happens on that branch; never work on `main`.
 
 ```
+git checkout main
 git checkout -b <model-name>
 ```
 
@@ -39,6 +41,7 @@ commits yet, `git checkout -b <name>` still works — commit your files on it af
   - `public/game.js` — all game logic
   - `tests/test.js` — runnable with `node tests/test.js`
   - `readme.md` — how to run
+  (`PACMAN.md` and `.gitignore` already exist — leave them alone, do not delete them.)
 - `public/game.js` MUST work both in the browser and under `node`. End the file with:
   ```js
   if (typeof module !== 'undefined') module.exports = { MAZE, tick, newGame, /* ... */ };
@@ -203,3 +206,17 @@ Five lines: `node server.js`, open `http://localhost:8081`, arrow keys, `S` for 
 - The server answers on 8081 and the screenshot shows the maze, Pac-Man, and 4 ghosts.
 - Arrow keys move Pac-Man; walls block him; dots disappear and the score rises.
 - No file outside the five listed. No `TODO`, no stub, no unused function.
+
+## 11. End of work — hand over
+
+When everything in section 10 is satisfied, commit **all** work before handing back to the
+human. Leave no uncommitted or untracked changes.
+
+```
+git add -A
+git commit -m "Pac-Man implementation"
+git status --short
+```
+
+`git status --short` MUST print nothing. Report the branch name and the commit hash as the
+last thing you say.
