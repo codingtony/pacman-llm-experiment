@@ -136,7 +136,8 @@ The browser block builds a state with `newGame()`, calls `tick` + `draw` from
 
 Node `http` + `fs` only. Serve `public/` statically: `/` → `index.html`, map `.html`,
 `.js` to their content types, 404 otherwise. `server.listen(8081)`. Block any path
-containing `..`. Do not add a framework, websockets, or an API.
+containing `..`. Do not add a framework, websockets, or an API. In the `listen` callback,
+print the URL to hit, exactly `http://localhost:8081`, so it is visible at startup.
 
 ## 6. tests/test.js
 
