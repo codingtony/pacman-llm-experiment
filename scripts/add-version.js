@@ -23,7 +23,7 @@ try { sha = git(['rev-parse', '--verify', '--quiet', `${branch}^{commit}`]).toSt
 catch { fail(`unknown branch: ${branch}`); }
 
 const files = git(['ls-tree', '-r', '-z', '--name-only', branch]).toString()
-  .split('\0').filter((f) => f && f !== 'PACMAN.md' && f !== '.gitignore');
+  .split('\0').filter((f) => f && f !== '.gitignore');
 if (!files.includes('public/index.html') || !files.includes('public/game.js'))
   fail(`${branch} has no public/index.html + public/game.js`);
 

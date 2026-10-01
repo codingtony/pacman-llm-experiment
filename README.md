@@ -31,7 +31,7 @@ npm run add-version -- <branch> [folder]
 ```
 
 - `folder` defaults to the branch name (letters, digits, `.`, `_`, `-` only).
-- Copies the branch's files (except `PACMAN.md` and `.gitignore`) into `versions/<folder>/`.
+- Copies the branch's files (except `.gitignore`) into `versions/<folder>/`, including `PACMAN.md`, the prompt that bootstraps the version.
 - Adds one line to `public/index.html`, just above `<script src="game.js"></script>`, that makes Esc go back to the menu. Nothing else is changed.
 - Fails if `versions/<folder>` already exists, the branch is unknown, or `index.html` lacks `<script src="game.js"></script>`.
 
