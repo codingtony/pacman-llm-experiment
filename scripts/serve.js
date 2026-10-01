@@ -5,7 +5,7 @@ const { build } = require('./build.js');
 
 build();
 const DIST = path.resolve(__dirname, '..', 'dist');
-const PORT = Number(process.env.PORT) || 8080;
+const PORT = Number(process.env.PORT) || 8081;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
