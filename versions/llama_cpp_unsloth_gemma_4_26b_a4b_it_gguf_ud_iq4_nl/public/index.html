@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man (llama_cpp_unsloth_gemma_4_26b_a4b_it_gguf_ud_iq4_nl)</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #000;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pac-Man (llama_cpp_unsloth_gemma_4_26b_a4b_it_gguf_ud_iq4_nl)</h1>
+    <canvas id="gameCanvas" width="456" height="504"></canvas>
+    <script>document.addEventListener('keydown', function (e) { if (e.key === 'Escape') location.href = '../../index.html'; });</script>
+    <script src="game.js"></script>
+</body>
+</html>

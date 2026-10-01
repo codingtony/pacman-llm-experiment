@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pac-Man Arcade</title>
+<style>
+  body { background: #000; color: #ccc; font-family: monospace; text-align: center; margin: 0; padding: 2em; }
+  h1 { color: #ff0; }
+  ul { list-style: none; padding: 0; font-size: 1.3em; }
+  li { margin: .5em 0; }
+  a { color: #ccc; text-decoration: none; outline: none; }
+  li.selected a { color: #ff0; }
+  li.selected a::before { content: "> "; }
+  p { color: #888; }
+</style>
+</head>
+<body>
+<h1>Pac-Man Arcade</h1>
+<ul id="menu"></ul>
+<p>↑/↓ select · Enter play · Esc in a game returns here</p>
+<script src="versions.js"></script>
+<script>
+  const ids = window.VERSIONS || [];
+  const menu = document.getElementById('menu');
+  if (!ids.length) {
+    const li = document.createElement('li');
+    li.textContent = 'No versions built — run npm run build';
+    menu.appendChild(li);
+  } else {
+    const links = [];
+    const items = [];
+    let sel = 0;
+    function select(i) {
+      sel = i;
+      items.forEach((li, j) => li.classList.toggle('selected', j === i));
+      links[i].focus();
+    }
+    ids.forEach((id, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = 'versions/' + encodeURIComponent(id) + '/index.html';
+      a.textContent = id;
+      a.addEventListener('mouseenter', () => select(i));
+      li.appendChild(a);
+      menu.appendChild(li);
+      links.push(a);
+      items.push(li);
+    });
+    const n = ids.length;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); select((sel + 1) % n); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); select((sel - 1 + n) % n); }
+      else if (e.key === 'Enter') { location.href = links[sel].href; }
+    });
+    select(0);
+  }
+</script>
+</body>
+</html>
