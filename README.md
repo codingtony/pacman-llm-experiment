@@ -14,6 +14,8 @@ Builds `dist/` and serves it at http://localhost:8081. Use `PORT=9000 npm start`
 
 Menu controls: `↑`/`↓` select, `Enter` play, `Esc` inside a game returns to the menu.
 
+Open a version directly with `?model=<name>`, e.g. http://localhost:8081/?model=gpt-4o. The name is an exact folder name or a substring matching exactly one folder; otherwise the menu shows an error.
+
 ## Build only
 
 ```

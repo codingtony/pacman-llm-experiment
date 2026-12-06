@@ -22,6 +22,20 @@
 <script>
   const ids = window.VERSIONS || [];
   const menu = document.getElementById('menu');
+  const wanted = new URLSearchParams(location.search).get('model');
+  if (wanted) {
+    const hits = ids.includes(wanted) ? [wanted] : ids.filter((id) => id.includes(wanted));
+    if (hits.length === 1) {
+      location.replace('versions/' + encodeURIComponent(hits[0]) + '/index.html');
+    } else {
+      const note = document.createElement('p');
+      note.style.color = '#f66';
+      note.textContent = hits.length
+        ? 'model "' + wanted + '" is ambiguous: ' + hits.join(', ')
+        : 'unknown model "' + wanted + '"';
+      document.querySelector('h1').after(note);
+    }
+  }
   if (!ids.length) {
     const li = document.createElement('li');
     li.textContent = 'No versions built — run npm run build';
